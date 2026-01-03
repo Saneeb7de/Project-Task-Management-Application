@@ -1,0 +1,34 @@
+"""
+URL configuration for project_management_app project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/5.2/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path, include
+from pages.views import HomeView, ProjectCreateView, ProjectDetailView, EditProjectView, DeleteProjectView
+from pages.views import TaskListView, TaskCreateView, TaskEditView, TaskDeleteView
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('api/', include('pages.api_urls')),
+    path('', HomeView.as_view(), name='home'),
+    path('create_project/', ProjectCreateView.as_view(), name='create_project'),
+    path('project/<int:pk>/', ProjectDetailView.as_view(), name='project_detail'),
+    path('edit_project/<int:pk>/', EditProjectView.as_view(), name='edit_project'),
+    path('delete_project/<int:pk>/', DeleteProjectView.as_view(), name='delete_project'),
+    path('tasks/', TaskListView.as_view(), name='task_list'),
+    path('tasks/create/<int:project_id>/', TaskCreateView.as_view(), name='create_task'),
+    path('edit_task/<int:pk>/', TaskEditView.as_view(), name='edit_task'),
+    path('delete_task/<int:pk>/', TaskDeleteView.as_view(), name='delete_task'),
+]

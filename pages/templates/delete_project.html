@@ -1,0 +1,64 @@
+{% load static %}
+<script src="{% static 'js/task_status.js' %}"></script>
+<style>
+    .delete-container {
+        max-width: 500px;
+        margin: 40px auto;
+        padding: 30px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+    }
+
+    .delete-container h1 {
+        color: #d32f2f;
+        margin-bottom: 20px;
+    }
+
+    .delete-container p {
+        color: #333;
+        margin-bottom: 30px;
+        font-size: 16px;
+    }
+
+    .delete-form {
+        margin-bottom: 15px;
+    }
+
+    .delete-form button {
+        background-color: #d32f2f;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-right: 10px;
+    }
+
+    .delete-form button:hover {
+        background-color: #b71c1c;
+    }
+
+    .delete-container a {
+        color: #1976d2;
+        text-decoration: none;
+        font-size: 16px;
+    }
+
+    .delete-container a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="delete-container">
+    <h1>Delete Project?</h1>
+    <p>Are you sure you want to delete "{{ project.name }}"?</p>
+
+    <form method="post" class="delete-form">
+        {% csrf_token %}
+        <button type="submit">Confirm Delete</button>
+    </form>
+
+    <a href="{% url 'project_detail' project.pk %}">Cancel</a>
+</div>

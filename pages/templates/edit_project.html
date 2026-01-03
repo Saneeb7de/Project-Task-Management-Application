@@ -1,0 +1,125 @@
+{% load static %}
+<script src="{% static 'js/task_status.js' %}"></script>
+
+<h1>Edit Project: {{ edit_project.name }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Update Project Details</button>
+</form>
+
+<hr>
+
+<h3>Manage Tasks</h3>
+<ul>
+{% for task in edit_project.task_set.all %}
+    <li>
+        <strong>{{ task.title }}</strong> ({{ task.get_status_display }})
+        <a href="{% url 'edit_task' task.pk %}">[Edit Task]</a>
+        <a href="{% url 'delete_task' task.pk %}" class="delete-link">[Delete]</a>
+    </li>
+{% empty %}
+    <li>No tasks in this project yet.</li>
+{% endfor %}
+</ul>
+
+<a href="{% url 'create_task' edit_project.pk %}">+ Add New Task</a>
+
+<hr>
+
+<a href="{% url 'project_detail' edit_project.pk %}">Back to Project Details</a>
+
+<style>
+    h1 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    h3 {
+        margin-top: 30px;
+        margin-bottom: 10px;
+        color: #444;
+    }
+
+    form {
+        max-width: 600px;
+        margin-bottom: 20px;
+    }
+
+    form p {
+        margin-bottom: 15px;
+    }
+
+    form label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    form input,
+    form textarea,
+    form select {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    button {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    ul {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    ul li {
+        padding: 10px;
+        border: 1px solid #eee;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        background-color: #fafafa;
+    }
+
+    ul li strong {
+        color: #222;
+    }
+
+    a {
+        color: #007bff;
+        text-decoration: none;
+        margin-right: 10px;
+        font-size: 14px;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    .delete-link {
+        color: #dc3545;
+    }
+
+    .delete-link:hover {
+        color: #a71d2a;
+    }
+
+    hr {
+        margin: 30px 0;
+        border: none;
+        border-top: 1px solid #e0e0e0;
+    }
+</style>

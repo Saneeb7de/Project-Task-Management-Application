@@ -1,0 +1,68 @@
+{% load static %}
+<script src="{% static 'js/task_status.js' %}"></script>
+
+<h1>Edit Task</h1>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Update Task</button>
+</form>
+
+<a href="{% url 'project_detail' edit_task.project.pk %}">Cancel</a>
+<style>
+    h1 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    form {
+        max-width: 600px;
+        margin-bottom: 20px;
+    }
+
+    form p {
+        margin-bottom: 15px;
+    }
+
+    form label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    form input,
+    form textarea,
+    form select {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    button {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    a {
+        display: inline-block;
+        margin-top: 10px;
+        color: #6c757d;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: #495057;
+    }
+</style>

@@ -1,0 +1,56 @@
+<!-- <h1>Projects</h1> -->
+
+{% load static %}
+<script src="{% static 'js/task_status.js' %}"></script>
+
+<div style="text-align: right;">
+  <a href="{% url 'create_project' %}" class="btn-create">Create Project</a>
+</div>
+
+<ul class="projects-list" >
+  <h2>Projects</h2>
+  {% for project in projects %}
+    <li>
+      <a href="{% url 'project_detail' project.pk %}">
+        {{ project.name }}
+      </a>
+    </li>
+  {% empty %}
+    <li>No projects available</li>
+  {% endfor %}
+</ul>
+
+<style>
+  .btn-create {
+    display: inline-block;
+    padding: 10px 16px;
+    margin-bottom: 20px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+  }
+  
+  .btn-create:hover {
+    background-color: #0056b3;
+  }
+  
+  .projects-list {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .projects-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .projects-list a {
+    color: #007bff;
+    text-decoration: none;
+  }
+  
+  .projects-list a:hover {
+    text-decoration: underline;
+  }
+</style>
